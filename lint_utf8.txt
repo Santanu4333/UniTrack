@@ -1,0 +1,64 @@
+﻿
+> university-attendance-system@0.1.0 lint
+> eslint
+
+
+C:\Users\lenovo\university-attendance-system\src\app\admin\profile\page.tsx
+  174:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\lenovo\university-attendance-system\src\app\admin\system-logs\page.tsx
+  16:16  warning  'setLogs' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\lenovo\university-attendance-system\src\app\admin\system-metrics\page.tsx
+  64:16  warning  'setLogs' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\lenovo\university-attendance-system\src\app\student\attendance\page.tsx
+   73:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\lenovo\university-attendance-system\src\app\student\attendance\page.tsx:73:7
+  71 |     if (typeof window !== 'undefined') {
+  72 |       // Browsers block camera access on non-localhost HTTP connections
+> 73 |       setIsInsecureContext(!window.isSecureContext);
+     |       ^^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  74 |     }
+  75 |   }, []);
+  76 |  react-hooks/set-state-in-effect
+  257:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\lenovo\university-attendance-system\src\app\student\attendance\page.tsx:257:5
+  255 |
+  256 |   useEffect(() => {
+> 257 |     loadStudentContext().then((studentId) => {
+      |     ^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  258 |       if (studentId) {
+  259 |         loadRecentAttendance(studentId);
+  260 |                                                 react-hooks/set-state-in-effect
+  356:99  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react/no-unescaped-entities
+
+C:\Users\lenovo\university-attendance-system\src\app\student\grades\page.tsx
+  20:18  warning  'setGrades' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\lenovo\university-attendance-system\src\app\student\profile\page.tsx
+  187:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\lenovo\university-attendance-system\src\app\student\study-materials\page.tsx
+  17:21  warning  'setMaterials' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\lenovo\university-attendance-system\src\app\teacher\profile\page.tsx
+    6:8   warning  'Image' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  177:21  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+Γ£û 11 problems (3 errors, 8 warnings)
+

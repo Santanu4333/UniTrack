@@ -1,4 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# University Attendance Management System (UAMS)
+
+A secure, role-based attendance management system for universities built with Next.js, TypeScript, and Supabase.
+
+## Features
+
+- **Role-based Access Control**: Separate dashboards for Admin, Teacher, and Student roles
+- **Admin Dashboard**: Manage users, academic structure, and view system metrics
+- **Teacher Dashboard**: Generate QR codes for attendance and view reports
+- **Student Dashboard**: Mark attendance via QR code scanning and view attendance records
+- **Real-time QR Codes**: Secure, time-limited QR codes for attendance marking
+- **Attendance Tracking**: Comprehensive attendance records with reporting capabilities
+
+## Tech Stack
+
+- [Next.js](https://next.js.org/) - React framework for production
+- [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
+- [Supabase](https://supabase.io/) - Backend-as-a-Service (Database, Authentication)
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- [qrcode.react](https://github.com/zpao/qrcode.react) - QR code generation
 
 ## Getting Started
 
@@ -14,22 +33,36 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://10.10.7.121:3000](http://10.10.7.121:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Admin User Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To access the admin dashboard, you'll need to set up an admin user. 
 
-## Learn More
+✅ **Setup Complete!** See [SETUP_COMPLETE.md](SETUP_COMPLETE.md) for a summary of all enhancements.
 
-To learn more about Next.js, take a look at the following resources:
+Follow the instructions in [manual-admin-setup.md](manual-admin-setup.md) to create the initial admin user.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Default Admin Credentials:
+- Email: `admin@university.edu`
+- Password: `AdminPass123!`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Important**: Change the default password after first login for security.
 
-## Deploy on Vercel
+## Project Structure
+
+- `/src/app` - Page components and routing
+- `/src/components` - Reusable UI components
+- `/src/contexts` - React context providers
+- `/src/lib` - Library and utility functions
+- `/src/types` - TypeScript type definitions
+- `/src/utils` - Utility functions
+
+## Authentication
+
+The system uses Supabase Auth for user authentication with role-based access control. Users can register as either students or teachers, while admins are created by the system administrator.
+
+## Deployment
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
